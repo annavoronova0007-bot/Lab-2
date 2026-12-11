@@ -62,3 +62,115 @@ public class MainFrame extends JFrame {
             mem3 = value;
         }
     }
+
+
+
+    public MainFrame() {
+
+        super("Лабораторная работа №2 - Вариант B2");
+
+        setSize(WIDTH, HEIGHT);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        setLayout(new BorderLayout(10, 10));
+
+        // Панель выбора формулы
+        JPanel formulaPanel = new JPanel();
+        formulaPanel.setBorder(
+                BorderFactory.createTitledBorder("Выбор формулы")
+        );
+
+        JRadioButton formula1 =
+                new JRadioButton("Формула №1", true);
+
+        JRadioButton formula2 =
+                new JRadioButton("Формула №2");
+
+        ButtonGroup formulaGroup = new ButtonGroup();
+
+        formulaGroup.add(formula1);
+        formulaGroup.add(formula2);
+
+        formulaPanel.add(formula1);
+        formulaPanel.add(formula2);
+
+        formula1.addActionListener(e -> formulaId = 1);
+        formula2.addActionListener(e -> formulaId = 2);
+
+        // Панель ввода переменных
+        JPanel inputPanel = new JPanel(new GridLayout(3, 2, 10, 10));
+
+        inputPanel.setBorder(
+                BorderFactory.createTitledBorder("Входные данные")
+        );
+
+        textFieldX = new JTextField("1");
+        textFieldY = new JTextField("2");
+        textFieldZ = new JTextField("3");
+
+        inputPanel.add(new JLabel("Переменная X:"));
+        inputPanel.add(textFieldX);
+
+        inputPanel.add(new JLabel("Переменная Y:"));
+        inputPanel.add(textFieldY);
+
+        inputPanel.add(new JLabel("Переменная Z:"));
+        inputPanel.add(textFieldZ);
+
+        // Панель результата
+        JPanel resultPanel = new JPanel();
+
+        resultPanel.setBorder(
+                BorderFactory.createTitledBorder("Результат")
+        );
+
+        resultPanel.add(new JLabel("F(x,y,z):"));
+
+        textFieldResult = new JTextField("0", 22);
+        textFieldResult.setEditable(false);
+
+        resultPanel.add(textFieldResult);
+
+        // Панель выбора памяти
+        JPanel memoryPanel = new JPanel();
+
+        memoryPanel.setBorder(
+                BorderFactory.createTitledBorder("Выбор ячейки памяти")
+        );
+
+        JRadioButton memory1 =
+                new JRadioButton("Переменная 1", true);
+
+        JRadioButton memory2 =
+                new JRadioButton("Переменная 2");
+
+        JRadioButton memory3 =
+                new JRadioButton("Переменная 3");
+
+        ButtonGroup memoryGroup = new ButtonGroup();
+
+        memoryGroup.add(memory1);
+        memoryGroup.add(memory2);
+        memoryGroup.add(memory3);
+
+        memoryPanel.add(memory1);
+        memoryPanel.add(memory2);
+        memoryPanel.add(memory3);
+
+        memory1.addActionListener(e -> activeMemory = 1);
+        memory2.addActionListener(e -> activeMemory = 2);
+        memory3.addActionListener(e -> activeMemory = 3);
+
+        // Панель отображения памяти
+        JPanel memoryInfoPanel = new JPanel();
+
+        memoryInfoPanel.setBorder(
+                BorderFactory.createTitledBorder("Содержимое памяти")
+        );
+
+        memoryLabel = new JLabel();
+
+        memoryInfoPanel.add(memoryLabel);
+
+        updateMemoryLabel();
