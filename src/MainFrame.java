@@ -263,3 +263,102 @@ public class MainFrame extends JFrame {
             }
         });
 
+
+        // Кнопка M+
+        JButton buttonMPlus = new JButton("M+");
+
+        buttonMPlus.addActionListener(e -> {
+
+            if (!hasResult) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Сначала выполните вычисление!",
+                        "Внимание",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            setActiveMemory(getActiveMemory() + lastResult);
+
+            updateMemoryLabel();
+
+            textFieldResult.setText(
+                    String.format("%.8f", getActiveMemory())
+            );
+        });
+
+        // Кнопка MC
+        JButton buttonMC = new JButton("MC");
+
+        buttonMC.addActionListener(e -> {
+
+            setActiveMemory(0.0);
+
+            updateMemoryLabel();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Активная ячейка памяти очищена!",
+                    "Память",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        });
+
+        // Кнопка очистки полей
+        JButton buttonClear = new JButton("Очистить поля");
+
+        buttonClear.addActionListener(e -> {
+
+            textFieldX.setText("0");
+            textFieldY.setText("0");
+            textFieldZ.setText("0");
+
+            textFieldResult.setText("0");
+
+            lastResult = 0.0;
+            hasResult = false;
+        });
+
+        // Панель кнопок
+        JPanel buttonsPanel = new JPanel();
+
+        buttonsPanel.add(buttonCalculate);
+        buttonsPanel.add(buttonMPlus);
+        buttonsPanel.add(buttonMC);
+        buttonsPanel.add(buttonClear);
+
+        // Верхняя панель
+        JPanel topPanel = new JPanel(new GridLayout(2, 1));
+
+        topPanel.add(formulaPanel);
+        topPanel.add(inputPanel);
+
+        // Центральная панель
+        JPanel centerPanel = new JPanel(new GridLayout(2, 1));
+
+        centerPanel.add(resultPanel);
+        centerPanel.add(memoryPanel);
+
+        // Нижняя панель
+        JPanel bottomPanel = new JPanel(new GridLayout(2, 1));
+
+        bottomPanel.add(memoryInfoPanel);
+        bottomPanel.add(buttonsPanel);
+
+        add(topPanel, BorderLayout.NORTH);
+        add(centerPanel, BorderLayout.CENTER);
+        add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+
+            MainFrame frame = new MainFrame();
+
+            frame.setVisible(true);
+
+        });
+    }
+}
