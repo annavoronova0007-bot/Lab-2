@@ -174,3 +174,92 @@ public class MainFrame extends JFrame {
         memoryInfoPanel.add(memoryLabel);
 
         updateMemoryLabel();
+
+
+
+        // Кнопка вычисления
+        JButton buttonCalculate = new JButton("Вычислить");
+
+        buttonCalculate.addActionListener(e -> {
+
+            try {
+
+                double x = Double.parseDouble(
+                        textFieldX.getText().replace(',', '.')
+                );
+
+                double y = Double.parseDouble(
+                        textFieldY.getText().replace(',', '.')
+                );
+
+                double z = Double.parseDouble(
+                        textFieldZ.getText().replace(',', '.')
+                );
+
+                double result;
+
+                if (formulaId == 1) {
+                    if (z <= 0) {
+                        throw new ArithmeticException(
+                                "Для первой формулы Z должно быть больше нуля."
+                        );
+                    }
+
+                    double denominator =
+                            (y * y + Math.exp(Math.cos(x)) + Math.sin(y))
+                                    * Math.sin(x);
+
+                    if (Math.abs(denominator) < 1e-12) {
+                        throw new ArithmeticException(
+                                "Деление на ноль!"
+                        );
+                    }
+
+                    result = calculate1(x, y, z);
+
+                } else {
+
+                    double denominator = 1 + Math.pow(y, 3);
+
+                    if (Math.abs(denominator) < 1e-12) {
+                        throw new ArithmeticException(
+                                "Деление на ноль!"
+                        );
+                    }
+
+                    result = calculate2(x, y, z);
+                }
+
+                if (!Double.isFinite(result)) {
+                    throw new ArithmeticException(
+                            "Результат не является конечным числом."
+                    );
+                }
+
+                lastResult = result;
+                hasResult = true;
+
+                textFieldResult.setText(
+                        String.format("%.8f", result)
+                );
+
+            } catch (NumberFormatException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Введите корректные числовые значения X, Y и Z!",
+                        "Ошибка ввода",
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+            } catch (ArithmeticException ex) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        ex.getMessage(),
+                        "Ошибка вычисления",
+                        JOptionPane.WARNING_MESSAGE
+                );
+            }
+        });
+
